@@ -1,0 +1,21 @@
+{
+  "$schema": "https://codesandbox.io/schemas/tasks.json",
+  "setupTasks": [
+    {
+      "name": "Install Dependencies",
+      "command": "npm install"
+    }
+  ],
+  "tasks": {
+    "frontend": {
+      "name": "React App",
+      "command": "npm start",
+      "runAtStart": true
+    },
+    "backend": {
+      "name": "Express Server",
+      "command": "node webServer.js",
+      "runAtStart": true
+    }
+  }
+}
