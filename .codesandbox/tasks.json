@@ -2,23 +2,14 @@
   "$schema": "https://codesandbox.io/schemas/tasks.json",
   "setupTasks": [
     {
-      "name": "Install Frontend Dependencies",
+      "name": "Install Dependencies",
       "command": "npm install"
-    },
-    {
-      "name": "Install Backend Dependencies",
-      "command": "cd lab2 && npm install"
     }
   ],
   "tasks": {
-    "frontend": {
-      "name": "React App",
-      "command": "npm start",
-      "runAtStart": true
-    },
-    "backend": {
-      "name": "Express Server",
-      "command": "cd lab2 && node server.js",
+    "dev": {
+      "name": "React + Express",
+      "command": "npm run dev",
       "runAtStart": true
     }
   }
