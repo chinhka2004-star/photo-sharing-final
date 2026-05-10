@@ -1,5 +1,9 @@
 import axios from "axios";
 
+// Điền URL Backend trên CodeSandbox của bạn vào đây.
+// Nếu ở máy tính cá nhân để mặc định là http://localhost:8081
+export const BACKEND_URL = "";
+
 /**
  * fetchModel - Fetch a model from the web server.
  *

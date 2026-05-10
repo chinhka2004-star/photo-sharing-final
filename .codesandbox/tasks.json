@@ -2,8 +2,12 @@
   "$schema": "https://codesandbox.io/schemas/tasks.json",
   "setupTasks": [
     {
-      "name": "Install Dependencies",
+      "name": "Install Frontend Dependencies",
       "command": "npm install"
+    },
+    {
+      "name": "Install Backend Dependencies",
+      "command": "cd lab2 && npm install"
     }
   ],
   "tasks": {
@@ -14,7 +18,7 @@
     },
     "backend": {
       "name": "Express Server",
-      "command": "node webServer.js",
+      "command": "cd lab2 && node server.js",
       "runAtStart": true
     }
   }

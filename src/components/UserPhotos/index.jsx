@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useContext } from "react";
-import { Typography, Card, CardContent, CardMedia, CardHeader, Button } from "@mui/material";
+import { Typography, Card, CardContent, CardMedia, CardHeader, Button, TextField } from "@mui/material";
 import { useParams, Link, useNavigate, useLocation } from "react-router-dom";
-import fetchModel from "../../lib/fetchModelData";
+import fetchModel, { BACKEND_URL } from "../../lib/fetchModelData";
 import { AdvancedFeaturesContext } from "../../App";
+import axios from "axios";
 import "./styles.css";
 
 /**
@@ -15,12 +16,30 @@ function UserPhotos () {
 
     const [photos, setPhotos] = useState(null);
     const { advancedFeatures } = useContext(AdvancedFeaturesContext);
+    const [commentTexts, setCommentTexts] = useState({});
 
-    useEffect(() => {
+    const loadPhotos = () => {
         fetchModel(`/photosOfUser/${userId}`)
             .then(data => setPhotos(data))
             .catch(err => console.error(err));
+    };
+
+    useEffect(() => {
+        loadPhotos();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [userId]);
+
+    const submitComment = async (photoId) => {
+       const text = commentTexts[photoId];
+       if (!text || text.trim() === "") return;
+       try {
+           await axios.post(`/commentsOfPhoto/${photoId}`, { comment: text });
+           setCommentTexts(prev => ({ ...prev, [photoId]: "" }));
+           loadPhotos(); // Refresh comments
+       } catch(err) {
+           console.error("Failed to post comment", err);
+       }
+    };
 
     const getCurrentPhotoIndex = () => {
         const searchParams = new URLSearchParams(location.search);
@@ -40,7 +59,7 @@ function UserPhotos () {
           />
           <CardMedia
              component="img"
-             image={`/images/${photo.file_name}`}
+             image={`${BACKEND_URL}/images/${photo.file_name}`}
              alt="User photo"
           />
           <CardContent>
@@ -57,6 +76,20 @@ function UserPhotos () {
                     </Typography>
                 </div>
              )) : <Typography variant="body2">No comments.</Typography>}
+             
+             <div style={{ marginTop: '15px', display: 'flex' }}>
+                <TextField 
+                   size="small" 
+                   fullWidth 
+                   variant="outlined" 
+                   placeholder="Add a comment..." 
+                   value={commentTexts[photo._id] || ""}
+                   onChange={e => setCommentTexts(prev => ({ ...prev, [photo._id]: e.target.value }))}
+                />
+                <Button variant="contained" color="primary" style={{ marginLeft: '10px' }} onClick={() => submitComment(photo._id)}>
+                   Post
+                </Button>
+             </div>
           </CardContent>
        </Card>
     );
